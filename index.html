@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#eaf6ff,#10142b);--ink:light-dark(#151a33,#eef0ff);--mute:light-dark(#5a6080,#a9aed0);
---blue:light-dark(#1f6fe5,#3b5bdb);--blue2:light-dark(#e3f0ff,#1d2350);--line:light-dark(#cfe3f7,#2b3263);
---acc:#ff5b3a;--ok:light-dark(#0b7a4b,#4fd69a);--bad:light-dark(#c0322a,#ff8b80);--card:light-dark(#fff,#161b3a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:light-dark(#fff8ec,#1d1410);--ink:light-dark(#2b1d12,#fff1e6);--mute:light-dark(#7a5a44,#d9b8a0);
+--blue:light-dark(#e8590c,#f76707);--blue2:light-dark(#ffeedd,#3a2416);--line:light-dark(#ffd8b0,#4a3020);
+--acc:#e64980;--ok:light-dark(#0b7a4b,#4fd69a);--bad:light-dark(#c0322a,#ff8b80);--card:light-dark(#fff,#2a1c14)}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 .ipa{font-family:"Noto Sans","Segoe UI","Lucida Sans Unicode",sans-serif;color:var(--mute)}
@@ -32,10 +32,9 @@ main{padding:18px 0 60px}
 .chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 input,select{font:16px "Be Vietnam Pro",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 2px 10px light-dark(#1f6fe514,#0000)}
-:root:not([data-theme=dark]) body{background-image:linear-gradient(180deg,#eaf6ff 0,#fffbe8 70%,#fff4d6 100%);background-attachment:fixed}
-:root:not([data-theme=dark]) header{background-image:linear-gradient(120deg,#1f6fe5,#0b8fb0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body,:root:not([data-theme=light]) header{background-image:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 2px 10px light-dark(#e8590c14,#0000)}
+:root:not([data-theme=dark]) body{background-image:linear-gradient(180deg,#fff3d6 0,#fff8ec 45%,#ffe8ef 100%);background-attachment:fixed}
+:root:not([data-theme=dark]) header{background-image:linear-gradient(120deg,#e8590c,#d6336c)}
 .music{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
 .music[aria-pressed=true]{background:#ffb020;border-color:#ffb020;color:#2a1a00}
 .vspk{width:72px;height:72px;margin:6px auto}.vspk svg{width:32px;height:32px}
@@ -68,7 +67,7 @@ input,select{font:16px "Be Vietnam Pro",sans-serif;padding:10px 12px;border:1px 
 .mic{width:84px;height:84px;border-radius:50%;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;margin:8px auto}
 .mic svg{width:36px;height:36px}
 .mic.on{animation:p 1.2s infinite}
-@keyframes p{50%{box-shadow:0 0 0 14px #ff5b3a33}}
+@keyframes p{50%{box-shadow:0 0 0 14px #e6498033}}
 @media(prefers-reduced-motion:reduce){.mic.on{animation:none;outline:4px solid var(--acc)}}
 .heard{min-height:26px;color:var(--mute)}
 .mk span{padding:0 2px;border-radius:4px}.mk .h{color:var(--ok)}.mk .m{color:var(--bad);text-decoration:underline}
