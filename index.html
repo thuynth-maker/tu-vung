@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#10142b);--ink:light-dark(#151a33,#eef0ff);--mute:light-dark(#5a6080,#a9aed0);
---blue:#2b3fc4;--blue2:light-dark(#e9ecff,#1d2350);--line:light-dark(#dde1f5,#2b3263);
+--bg:light-dark(#eaf6ff,#10142b);--ink:light-dark(#151a33,#eef0ff);--mute:light-dark(#5a6080,#a9aed0);
+--blue:light-dark(#1f6fe5,#3b5bdb);--blue2:light-dark(#e3f0ff,#1d2350);--line:light-dark(#cfe3f7,#2b3263);
 --acc:#ff5b3a;--ok:light-dark(#0b7a4b,#4fd69a);--bad:light-dark(#c0322a,#ff8b80);--card:light-dark(#fff,#161b3a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -32,7 +32,13 @@ main{padding:18px 0 60px}
 .chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 input,select{font:16px "Be Vietnam Pro",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 2px 10px light-dark(#1f6fe514,#0000)}
+:root:not([data-theme=dark]) body{background-image:linear-gradient(180deg,#eaf6ff 0,#fffbe8 70%,#fff4d6 100%);background-attachment:fixed}
+:root:not([data-theme=dark]) header{background-image:linear-gradient(120deg,#1f6fe5,#0b8fb0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body,:root:not([data-theme=light]) header{background-image:none}}
+.music{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
+.music[aria-pressed=true]{background:#ffb020;border-color:#ffb020;color:#2a1a00}
+.vspk{width:72px;height:72px;margin:6px auto}.vspk svg{width:32px;height:32px}
 .w{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .w b{font-size:24px;line-height:1.2}
 .pos{font-size:13px;background:var(--blue2);color:var(--ink);border-radius:6px;padding:2px 8px}
@@ -108,9 +114,12 @@ details{margin-top:14px;text-align:left}summary{cursor:pointer;min-height:44px;d
 <section id="viet" class="hide">
 <div class="big"><div class="card">
 <div class="bar" style="justify-content:center" id="vGrp"></div>
+<div class="row"><button class="music" id="music" aria-pressed="false">Nhạc nhẹ: tắt</button></div>
+<div class="small">Nghe rồi viết lại từ tiếng Anh. Nghĩa sẽ hiện sau khi kiểm tra.</div>
+<button class="spk vspk" id="vSay" aria-label="Nghe từ"></button>
 <div class="small" id="vPos"></div>
-<div class="q" id="vVi"></div>
-<div class="row"><button class="btn alt" id="vSay">Nghe từ</button><button class="btn alt" id="vHint">Gợi ý</button></div>
+<div class="q hide" id="vVi"></div>
+<div class="row"><button class="btn alt" id="vSlow">Nghe chậm</button><button class="btn alt" id="vHint">Gợi ý</button></div>
 <input id="wIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gõ từ tiếng Anh" placeholder="Gõ từ tiếng Anh">
 <div class="res" id="vRes"></div>
 <div class="row"><button class="btn" id="vChk">Kiểm tra</button><button class="btn alt" id="vNext">Từ khác</button></div>
@@ -228,7 +237,7 @@ window.claude?.use?.("dictation").then(d=>{dict=d;setMicMode()}).catch(()=>{});
 
 /* ---------- Tabs ---------- */
 const tabs=[...document.querySelectorAll("nav button")];
-function show(t){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));["hoc","viet","noi","kt"].forEach(s=>$(s).classList.toggle("hide",s!==t));store.set("tab",t);if(t==="viet"&&!vCur)vNew();if(t==="kt"&&!kCur)kNew()}
+function show(t){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));["hoc","viet","noi","kt"].forEach(s=>$(s).classList.toggle("hide",s!==t));store.set("tab",t);if(t!=="viet"&&mOn){clearInterval(mT);ac&&ac.suspend()}else if(t==="viet"&&mOn&&ac){ac.resume();clearInterval(mT);mT=setInterval(tick,900)}if(t==="viet"&&!vCur)vNew();if(t==="kt"&&!kCur)kNew()}
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
 
 /* ---------- Từ vựng ---------- */
@@ -258,16 +267,26 @@ $("vGrp").innerHTML=[["all","Tất cả"],...Object.entries(G)].map(([k,v])=>`<b
 $("vGrp").onclick=e=>{const b=e.target.closest("button");if(!b)return;vG=b.dataset.g;[...$("vGrp").children].forEach(x=>x.setAttribute("aria-pressed",x===b));vNew()};
 const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[.!?,]/g,"").replace(/\s+/g," ").trim();
 function vNew(){const L=W.filter(w=>vG==="all"||w.g===vG);let n;do{n=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&n===vCur);vCur=n;vHintN=0;
-  $("vVi").textContent=vCur.vi;$("vPos").textContent=P[vCur.pos]+" · "+vCur.en.length+" ký tự";$("wIn").value="";$("vRes").textContent="";$("vRes").className="res";vScore();}
+  $("vVi").textContent="";$("vVi").classList.add("hide");$("vPos").textContent=P[vCur.pos]+" · "+vCur.en.length+" ký tự";say(vCur.en,false,$("vSay"));$("wIn").value="";$("vRes").textContent="";$("vRes").className="res";vScore();}
 function vScore(){$("vScore").textContent=`Đúng ${vSc.r}/${vSc.t} lần`}
 function vChk(){const a=$("wIn").value;if(!a.trim())return;vSc.t++;
   if(norm(a)===norm(vCur.en)){
     const capOk=a.trim().replace(/[.!?]$/,"")===vCur.en;vSc.r++;
     $("vRes").className="res ok";$("vRes").innerHTML=`Đúng! <b>${esc(vCur.en)}</b> <span class="ipa">${esc(vCur.ipa)}</span>`+(capOk?"":`<br><span class="small">Lưu ý viết hoa: ${esc(vCur.en)}</span>`);say(vCur.en);
   }else{$("vRes").className="res bad";$("vRes").innerHTML=`Chưa đúng. Đáp án: <b>${esc(vCur.en)}</b> <span class="ipa">${esc(vCur.ipa)}</span>`}
-  store.set("vsc",vSc);vScore()}
+  $("vVi").textContent=vCur.vi;$("vVi").classList.remove("hide");store.set("vsc",vSc);vScore()}
 $("vChk").onclick=vChk;$("wIn").onkeydown=e=>{if(e.key==="Enter")vChk()};
-$("vNext").onclick=vNew;$("vSay").onclick=e=>say(vCur.en,false,e.currentTarget);
+$("vNext").onclick=vNew;$("vSay").innerHTML=SPK;$("vSay").onclick=e=>say(vCur.en,false,e.currentTarget);$("vSlow").onclick=e=>say(vCur.en,true,e.currentTarget);
+/* nhạc nền nhẹ tự tạo bằng Web Audio */
+let ac=null,mg=null,mT=null,mOn=false;
+const NOTES=[261.63,293.66,329.63,392,440,523.25,587.33,659.25],CH=[[130.81,196,329.63],[110,164.81,261.63],[87.31,130.81,220],[98,146.83,246.94]];
+function tone(f,t,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.08,d/4));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(mg);o.start(t);o.stop(t+d+.05)}
+let step=0;
+function tick(){const t=ac.currentTime+.05;if(step%8===0)CH[(step/8)%4|0].forEach(f=>tone(f,t,7,.05,"sine"));if(Math.random()<.7)tone(NOTES[Math.floor(Math.random()*NOTES.length)],t,2.2,.035,"triangle");step++}
+function music(on){mOn=on;$("music").setAttribute("aria-pressed",on);$("music").textContent="Nhạc nhẹ: "+(on?"bật":"tắt");store.set("music",on);
+  if(on){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.6;const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1800;const dl=ac.createDelay();dl.delayTime.value=.45;const fb=ac.createGain();fb.gain.value=.3;mg.connect(lp);lp.connect(ac.destination);lp.connect(dl);dl.connect(fb).connect(dl);dl.connect(ac.destination)}ac.resume();clearInterval(mT);step=0;tick();mT=setInterval(tick,900)}catch(e){}}
+  else{clearInterval(mT);if(ac)ac.suspend()}}
+$("music").onclick=()=>music(!mOn);
 $("vHint").onclick=()=>{vHintN=Math.min(vHintN+1,vCur.en.length);$("vRes").className="res";$("vRes").textContent="Gợi ý: "+vCur.en.slice(0,vHintN)+vCur.en.slice(vHintN).replace(/[^ ]/g," _")};
 
 /* ---------- Luyện nói ---------- */
