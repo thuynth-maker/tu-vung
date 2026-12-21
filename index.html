@@ -35,6 +35,7 @@ input,select{font:16px "Be Vietnam Pro",sans-serif;padding:10px 12px;border:1px 
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 2px 10px light-dark(#e8590c14,#0000)}
 :root:not([data-theme=dark]) body{background-image:linear-gradient(180deg,#fff3d6 0,#fff8ec 45%,#ffe8ef 100%);background-attachment:fixed}
 :root:not([data-theme=dark]) header{background-image:linear-gradient(120deg,#e8590c,#d6336c)}
+.filt{margin-bottom:14px;padding:12px 14px}.filt .bar{margin-bottom:8px}#day{margin-inline-start:6px}
 .music{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
 .music[aria-pressed=true]{background:#ffb020;border-color:#ffb020;color:#2a1a00}
 .vspk{width:72px;height:72px;margin:6px auto}.vspk svg{width:32px;height:32px}
@@ -88,7 +89,7 @@ details{margin-top:14px;text-align:left}summary{cursor:pointer;min-height:44px;d
 <body>
 <header><div class="wrap">
 <h1>Ôn từ vựng tiếng Anh</h1>
-<p>Nghe, đọc, viết và nói 41 từ, cụm từ trong vở: tháng, thứ, đồ ăn uống, hoạt động, đất nước, sinh nhật.</p>
+<p>Nghe, đọc, viết và nói các từ mới trong vở. Lọc theo chủ đề và theo ngày học.</p>
 <nav role="tablist">
 <button role="tab" data-t="hoc" aria-selected="true">Từ vựng</button>
 <button role="tab" data-t="viet" aria-selected="false">Luyện viết</button>
@@ -98,6 +99,7 @@ details{margin-top:14px;text-align:left}summary{cursor:pointer;min-height:44px;d
 </div></header>
 
 <main class="wrap">
+<div class="card filt"><div class="bar" id="grp"></div><label class="small" for="day">Ngày học</label> <select id="day"></select></div>
 <section id="hoc">
 <div class="tips">
 <div><h3>in + tháng</h3><p>My birthday is <b>in May</b>. (vào tháng Năm)</p></div>
@@ -105,14 +107,12 @@ details{margin-top:14px;text-align:left}summary{cursor:pointer;min-height:44px;d
 <div><h3>on + ngày cụ thể</h3><p>The party is <b>on the 5th of May</b>. (vào ngày 5 tháng 5)</p></div>
 <div><h3>Viết hoa</h3><p>Tháng, thứ và tên nước luôn viết hoa chữ đầu: <b>January, Tuesday, Australia</b>.</p></div>
 </div>
-<div class="bar" id="grp"></div>
 <div class="bar"><input id="q" type="search" placeholder="Tìm từ hoặc nghĩa…" aria-label="Tìm từ"><span class="small" id="cnt"></span></div>
 <div class="grid" id="list"></div>
 </section>
 
 <section id="viet" class="hide">
 <div class="big"><div class="card">
-<div class="bar" style="justify-content:center" id="vGrp"></div>
 <div class="row"><button class="music" id="music" aria-pressed="false">Nhạc nhẹ: tắt</button></div>
 <div class="small">Nghe rồi viết lại từ tiếng Anh. Nghĩa sẽ hiện sau khi kiểm tra.</div>
 <button class="spk vspk" id="vSay" aria-label="Nghe từ"></button>
@@ -164,8 +164,10 @@ details{margin-top:14px;text-align:left}summary{cursor:pointer;min-height:44px;d
 {
 const G={m:"Tháng",f:"Đồ ăn, uống",a:"Hoạt động",c:"Lớp học",n:"Đất nước",d:"Thứ",b:"Sinh nhật"};
 const P={n:"danh từ",pn:"danh từ riêng",v:"động từ",vn:"động từ / danh từ",ph:"cụm động từ",s:"câu"};
-// [từ, IPA, loại, nghĩa, nhóm, [[ví dụ, dịch],[ví dụ, dịch]], ghi chú]
-const W=[
+// Mỗi đợt từ mới: ["năm-tháng-ngày đưa lên", [ [từ, IPA, loại, nghĩa, nhóm, [[ví dụ, dịch],[ví dụ, dịch]], ghi chú], ... ]]
+// Thêm đợt mới: chép thêm một khối ["2026-12-28",[ ... ]] vào cuối BATCHES.
+const BATCHES=[
+["2026-12-21",[
 ["January","/ˈdʒænjuəri/","pn","tháng Một","m",[["My birthday is in January.","Sinh nhật của tôi vào tháng Một."],["It is cold in January.","Trời lạnh vào tháng Một."]],"Vở ghi \"january\": tháng luôn viết hoa."],
 ["February","/ˈfebruəri/","pn","tháng Hai","m",[["February is the shortest month.","Tháng Hai là tháng ngắn nhất."],["Tet is often in February.","Tết thường vào tháng Hai."]]],
 ["March","/mɑːtʃ/","pn","tháng Ba","m",[["Her birthday is in March.","Sinh nhật của cô ấy vào tháng Ba."],["Spring is warm in March.","Mùa xuân ấm áp vào tháng Ba."]]],
@@ -207,7 +209,11 @@ const W=[
 ["Sunday","/ˈsʌndeɪ/","pn","Chủ nhật","d",[["I stay at home on Sunday.","Tôi ở nhà vào Chủ nhật."],["What do you do on Sunday?","Bạn làm gì vào Chủ nhật?"]],"Bổ sung cho đủ tuần."],
 ["birthday","/ˈbɜːθdeɪ/","n","sinh nhật","b",[["When is your birthday?","Sinh nhật của bạn vào khi nào?"],["Happy birthday!","Chúc mừng sinh nhật!"]]],
 ["party","/ˈpɑːti/","n","bữa tiệc","b",[["Let's have a birthday party.","Chúng ta tổ chức tiệc sinh nhật nhé."],["Come to my party on Sunday.","Hãy đến dự tiệc của tôi vào Chủ nhật nhé."]]]
-].map((r,i)=>({i,en:r[0],ipa:r[1],pos:r[2],vi:r[3],g:r[4],ex:r[5],note:r[6]||""}));
+]]
+];
+const W=BATCHES.flatMap(([d,rows])=>rows.map(r=>({d,en:r[0],ipa:r[1],pos:r[2],vi:r[3],g:r[4],ex:r[5],note:r[6]||""}))).map((w,i)=>(w.i=i,w));
+const DAYS=[...new Set(W.map(w=>w.d))].sort().reverse();
+const fmtD=d=>d.split("-").reverse().join("/");
 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -240,16 +246,20 @@ function show(t){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t)
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
 
 /* ---------- Từ vựng ---------- */
-let grp="all",known=new Set(store.get("known",[]));
+let grp="all",day="all",known=new Set(store.get("known",[]));
+const F=()=>W.filter(w=>(grp==="all"||w.g===grp)&&(day==="all"||w.d===day));
+$("day").innerHTML=`<option value="all">Tất cả các ngày (${W.length} từ)</option>`+DAYS.map(d=>`<option value="${d}">${fmtD(d)} (${W.filter(w=>w.d===d).length} từ)</option>`).join("");
+function refilter(){if(!F().length){$("cnt").textContent="";}draw();vCur=null;if(!$("viet").classList.contains("hide"))vNew();sBuild();kN=0;kR=0;kCur=null;if(!$("kt").classList.contains("hide"))kNew()}
+$("day").onchange=()=>{day=$("day").value;refilter()};
 $("grp").innerHTML=[["all","Tất cả"],...Object.entries(G)].map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${k==="all"}">${v}</button>`).join("");
-$("grp").onclick=e=>{const b=e.target.closest("button");if(!b)return;grp=b.dataset.g;[...$("grp").children].forEach(x=>x.setAttribute("aria-pressed",x===b));draw()};
+$("grp").onclick=e=>{const b=e.target.closest("button");if(!b)return;grp=b.dataset.g;[...$("grp").children].forEach(x=>x.setAttribute("aria-pressed",x===b));refilter()};
 $("q").oninput=draw;
 function draw(){
   const q=$("q").value.trim().toLowerCase();
-  const L=W.filter(w=>(grp==="all"||w.g===grp)&&(!q||(w.en+" "+w.vi).toLowerCase().includes(q)));
+  const L=F().filter(w=>(!q||(w.en+" "+w.vi).toLowerCase().includes(q)));
   $("cnt").textContent=`${L.length} từ · đã thuộc ${known.size}/${W.length}`;
   $("list").innerHTML=L.map(w=>`<article class="card">
-<div class="w"><button class="spk" data-say="${esc(w.en)}" aria-label="Nghe ${esc(w.en)}">${SPK}</button><b>${esc(w.en)}</b><span class="ipa">${esc(w.ipa)}</span></div>
+<div class="w"><button class="spk" data-say="${esc(w.en)}" aria-label="Nghe ${esc(w.en)}">${SPK}</button><b>${esc(w.en)}</b><span class="ipa">${esc(w.ipa)}</span><span class="small" style="margin-inline-start:auto">${fmtD(w.d)}</span></div>
 <div class="vi">${esc(w.vi)} <span class="pos">${P[w.pos]}</span></div>
 ${w.ex.map(([e,v])=>`<div class="ex"><button class="spk" data-say="${esc(e)}" aria-label="Nghe câu">${SPK}</button><div>${esc(e)}<i>${esc(v)}</i></div></div>`).join("")}
 ${w.note?`<div class="note${/Vở/.test(w.note)?" fix":""}">${esc(w.note)}</div>`:""}
@@ -261,11 +271,9 @@ $("list").onclick=e=>{const s=e.target.closest("[data-say]");if(s){say(s.dataset
 draw();
 
 /* ---------- Luyện viết ---------- */
-let vCur=null,vG="all",vSc=store.get("vsc",{r:0,t:0}),vHintN=0;
-$("vGrp").innerHTML=[["all","Tất cả"],...Object.entries(G)].map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${k==="all"}">${v}</button>`).join("");
-$("vGrp").onclick=e=>{const b=e.target.closest("button");if(!b)return;vG=b.dataset.g;[...$("vGrp").children].forEach(x=>x.setAttribute("aria-pressed",x===b));vNew()};
+let vCur=null,vSc=store.get("vsc",{r:0,t:0}),vHintN=0;
 const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[.!?,]/g,"").replace(/\s+/g," ").trim();
-function vNew(){const L=W.filter(w=>vG==="all"||w.g===vG);let n;do{n=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&n===vCur);vCur=n;vHintN=0;
+function vNew(){const L=F();if(!L.length)return;let n;do{n=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&n===vCur);vCur=n;vHintN=0;
   $("vVi").textContent="";$("vVi").classList.add("hide");$("vPos").textContent=P[vCur.pos]+" · "+vCur.en.length+" ký tự";say(vCur.en,false,$("vSay"));$("wIn").value="";$("vRes").textContent="";$("vRes").className="res";vScore();}
 function vScore(){$("vScore").textContent=`Đúng ${vSc.r}/${vSc.t} lần`}
 function vChk(){const a=$("wIn").value;if(!a.trim())return;vSc.t++;
@@ -290,7 +298,8 @@ $("vHint").onclick=()=>{vHintN=Math.min(vHintN+1,vCur.en.length);$("vRes").class
 
 /* ---------- Luyện nói ---------- */
 let sW=store.get("sw",0),sL=0;
-$("sSel").innerHTML=Object.entries(G).map(([k,v])=>`<optgroup label="${v}">${W.filter(w=>w.g===k).map(w=>`<option value="${w.i}">${esc(w.en)} – ${esc(w.vi)}</option>`).join("")}</optgroup>`).join("");
+function sBuild(){const L=F();if(!L.length)return;if(!L.some(w=>w.i===sW)){sW=L[0].i;sL=0}
+$("sSel").innerHTML=Object.entries(G).map(([k,v])=>[v,L.filter(w=>w.g===k)]).filter(x=>x[1].length).map(([v,A])=>`<optgroup label="${v}">${A.map(w=>`<option value="${w.i}">${esc(w.en)} – ${esc(w.vi)}</option>`).join("")}</optgroup>`).join("");sDraw()}
 const lines=w=>[[w.en,w.vi+" ("+P[w.pos]+")",w.ipa],...w.ex.map(([e,v])=>[e,v,""])];
 function sDraw(){const w=W[sW];$("sSel").value=w.i;const L=lines(w);
   $("sLines").innerHTML=L.map((l,i)=>`<button data-l="${i}" aria-pressed="${i===sL}">${i?"Câu "+i:"Từ"}: ${esc(l[0])}<small>${esc(l[1])}</small></button>`).join("");
@@ -300,8 +309,9 @@ $("sSel").onchange=()=>{sW=+$("sSel").value;sL=0;sDraw()};
 $("sLines").onclick=e=>{const b=e.target.closest("[data-l]");if(b){sL=+b.dataset.l;sDraw()}};
 const sText=()=>lines(W[sW])[sL][0];
 $("sHear").onclick=e=>say(sText(),false,e.currentTarget);$("sSlow").onclick=e=>say(sText(),true,e.currentTarget);
-$("sNext").onclick=()=>{if(++sL>2){sL=0;sW=(sW+1)%W.length}sDraw()};
-$("sPrev").onclick=()=>{if(--sL<0){sW=(sW-1+W.length)%W.length;sL=2}sDraw()};
+const sOrder=()=>{const L=F();return Object.keys(G).flatMap(k=>L.filter(w=>w.g===k)).map(w=>w.i)};
+$("sNext").onclick=()=>{if(++sL>2){const o=sOrder();sL=0;sW=o[(o.indexOf(sW)+1)%o.length]}sDraw()};
+$("sPrev").onclick=()=>{if(--sL<0){const o=sOrder();sL=2;sW=o[(o.indexOf(sW)-1+o.length)%o.length]}sDraw()};
 
 const NUM={one:"1",two:"2",three:"3",four:"4",five:"5",thirtyone:"31",first:"1st",fifth:"5th"};
 const toks=s=>s.toLowerCase().replace(/[’]/g,"'").replace(/thirty[- ]one/g,"thirtyone").replace(/[^a-z0-9' ]+/g," ").split(/\s+/).filter(Boolean).map(t=>NUM[t]||t.replace(/'/g,""));
@@ -359,13 +369,13 @@ let hooked=false;const waitDict=setInterval(()=>{if(dict&&!hooked){hooked=true;h
 setTimeout(()=>clearInterval(waitDict),90000);
 $("reMic").onclick=()=>{mode=dict?"dict":"web";setMicMode();micBtn.click()};
 $("selfRate").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;$("sRes").innerHTML=b.dataset.r==="1"?'<span class="ok">Tốt! Chuyển câu tiếp.</span>':'<span class="bad">Nghe chậm rồi đọc lại nhé.</span>';if(b.dataset.r==="1")setTimeout(()=>$("sNext").click(),700)};
-sDraw();
+sBuild();
 
 /* ---------- Kiểm tra nhanh ---------- */
 let kM="vi",kCur=null,kN=0,kR=0,kDone=false;const KT=10;
 document.querySelector("#kt .bar").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;kM=b.dataset.m;[...b.parentNode.children].forEach(x=>x.setAttribute("aria-pressed",x===b));kN=0;kR=0;kNew()};
 function kNew(){if(kN>=KT){kN=0;kR=0}
-  kCur=W[Math.floor(Math.random()*W.length)];kDone=false;$("kRes").textContent="";
+  const KL=F();if(!KL.length)return;kCur=KL[Math.floor(Math.random()*KL.length)];kDone=false;$("kRes").textContent="";
   let ask,q,opts,ans;
   if(kM==="pos"){ask="Từ này thuộc loại từ nào?";q=kCur.en;ans=P[kCur.pos];opts=shuf(Object.values(P)).filter(x=>x!==ans).slice(0,3).concat(ans)}
   else{const pool=shuf(W.filter(w=>w!==kCur&&w.vi!==kCur.vi)).slice(0,3).concat(kCur);
