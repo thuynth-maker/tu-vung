@@ -108,6 +108,11 @@ details{margin-top:14px;text-align:left}summary{cursor:pointer;min-height:44px;d
 <div><h3>Viết hoa</h3><p>Tháng, thứ và tên nước luôn viết hoa chữ đầu: <b>January, Tuesday, Australia</b>.</p></div>
 </div>
 <div class="bar"><input id="q" type="search" placeholder="Tìm từ hoặc nghĩa…" aria-label="Tìm từ"><span class="small" id="cnt"></span></div>
+<details class="card" id="myBox" style="margin-bottom:14px"><summary><b>Thêm câu từ bài của thầy</b>&nbsp;<span class="small" id="myCnt"></span></summary>
+<p class="small">Dán nội dung bài (ví dụ bài Rule 1) vào ô dưới rồi bấm Lưu. Trang tự tìm những câu có chứa từ mới, đưa vào làm ví dụ và vào phần Luyện nói. Câu chỉ lưu trên máy này, không đưa lên mạng.</p>
+<textarea id="myTxt" rows="6" style="width:100%;font:16px 'Be Vietnam Pro',sans-serif;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)" placeholder="Dán bài tiếng Anh vào đây…"></textarea>
+<div class="row" style="justify-content:flex-start"><button class="btn" id="mySave">Lưu câu</button><button class="btn alt" id="myClear">Xóa câu đã lưu</button></div>
+</details>
 <div class="grid" id="list"></div>
 </section>
 
@@ -290,6 +295,17 @@ const fmtD=d=>d.split("-").reverse().join("/");
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("tv1-"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("tv1-"+k,JSON.stringify(v))}catch(e){}}};
+/* câu của thầy: lưu trên máy, ghép vào từ mới */
+let MY={},mySent=[];
+const reEsc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function myBuild(){const raw=store.get("mytxt","");
+  mySent=[...new Set(raw.split(/\n+|(?<=[.!?])\s+/).map(x=>x.replace(/\s+/g," ").trim()).filter(x=>/[a-z]/i.test(x)&&!/^(phần|rule)\s*\d/i.test(x)&&x.split(" ").length>=3&&x.length<=160))];
+  MY={};W.forEach(w=>{const k=w.en.toLowerCase().replace(/[?.!]/g,"");const one=!/\s/.test(k);
+    const re=new RegExp("\\b"+reEsc(k)+(one?"(s|es|d|ed|ing)?":"")+"\\b","i");
+    const own=new Set(w.ex.map(e=>e[0].toLowerCase()));
+    const hit=mySent.filter(x=>re.test(x)&&!own.has(x.toLowerCase())).sort((a,b)=>{const d=x=>Math.abs(x.split(" ").length-9);return d(a)-d(b)}).slice(0,3);if(hit.length)MY[w.i]=hit});
+  const el=document.getElementById("myCnt");if(el)el.textContent=mySent.length?`(${mySent.length} câu đã lưu, ghép vào ${Object.keys(MY).length} từ)`:"";}
+const myOf=w=>MY[w.i]||[];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
@@ -329,7 +345,9 @@ function refilter(){if(!F().length){$("cnt").textContent="";}draw();vCur=null;if
 $("day").onchange=()=>{day=$("day").value;refilter()};
 $("grp").innerHTML=[["all","Tất cả"],...Object.entries(G)].map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${k==="all"}">${v}</button>`).join("");
 $("grp").onclick=e=>{const b=e.target.closest("button");if(!b)return;grp=b.dataset.g;[...$("grp").children].forEach(x=>x.setAttribute("aria-pressed",x===b));refilter()};
-$("q").oninput=draw;
+$("q").oninput=draw;myBuild();
+$("mySave").onclick=()=>{store.set("mytxt",$("myTxt").value);myBuild();$("myTxt").value="";draw();sBuild()};
+$("myClear").onclick=()=>{store.set("mytxt","");myBuild();draw();sBuild()};
 function draw(){
   const q=$("q").value.trim().toLowerCase();
   const L=F().filter(w=>(!q||(w.en+" "+w.vi).toLowerCase().includes(q)));
@@ -338,6 +356,7 @@ function draw(){
 <div class="w"><button class="spk" data-say="${esc(w.en)}" aria-label="Nghe ${esc(w.en)}">${SPK}</button><b>${esc(w.en)}</b><span class="ipa">${esc(w.ipa)}</span><span class="small" style="margin-inline-start:auto">${fmtD(w.d)}</span></div>
 <div class="vi">${esc(w.vi)} <span class="pos">${P[w.pos]}</span></div>
 ${w.ex.map(([e,v])=>`<div class="ex"><button class="spk" data-say="${esc(e)}" aria-label="Nghe câu">${SPK}</button><div>${esc(e)}<i>${esc(v)}</i></div></div>`).join("")}
+${myOf(w).map(e=>`<div class="ex"><button class="spk" data-say="${esc(e)}" aria-label="Nghe câu">${SPK}</button><div>${esc(e)}<i>Câu trong bài của thầy</i></div></div>`).join("")}
 ${w.note?`<div class="note${/Vở/.test(w.note)?" fix":""}">${esc(w.note)}</div>`:""}
 <button class="known${known.has(w.i)?" y":""}" data-k="${w.i}">${known.has(w.i)?"✓ Đã thuộc":"Đánh dấu đã thuộc"}</button>
 </article>`).join("");
@@ -376,7 +395,7 @@ $("vHint").onclick=()=>{vHintN=Math.min(vHintN+1,vCur.en.length);$("vRes").class
 let sW=store.get("sw",0),sL=0;
 function sBuild(){const L=F();if(!L.length)return;if(!L.some(w=>w.i===sW)){sW=L[0].i;sL=0}
 $("sSel").innerHTML=Object.entries(G).map(([k,v])=>[v,L.filter(w=>w.g===k)]).filter(x=>x[1].length).map(([v,A])=>`<optgroup label="${v}">${A.map(w=>`<option value="${w.i}">${esc(w.en)} – ${esc(w.vi)}</option>`).join("")}</optgroup>`).join("");sDraw()}
-const lines=w=>[[w.en,w.vi+" ("+P[w.pos]+")",w.ipa],...w.ex.map(([e,v])=>[e,v,""])];
+const lines=w=>[[w.en,w.vi+" ("+P[w.pos]+")",w.ipa],...w.ex.map(([e,v])=>[e,v,""]),...myOf(w).map(e=>[e,"Câu trong bài của thầy",""])];
 function sDraw(){const w=W[sW];$("sSel").value=w.i;const L=lines(w);
   $("sLines").innerHTML=L.map((l,i)=>`<button data-l="${i}" aria-pressed="${i===sL}">${i?"Câu "+i:"Từ"}: ${esc(l[0])}<small>${esc(l[1])}</small></button>`).join("");
   $("sTxt").textContent=L[sL][0];$("sVi").innerHTML=(L[sL][2]?`<span class="ipa">${esc(L[sL][2])}</span> · `:"")+esc(L[sL][1]);
@@ -386,8 +405,8 @@ $("sLines").onclick=e=>{const b=e.target.closest("[data-l]");if(b){sL=+b.dataset
 const sText=()=>lines(W[sW])[sL][0];
 $("sHear").onclick=e=>say(sText(),false,e.currentTarget);$("sSlow").onclick=e=>say(sText(),true,e.currentTarget);
 const sOrder=()=>{const L=F();return Object.keys(G).flatMap(k=>L.filter(w=>w.g===k)).map(w=>w.i)};
-$("sNext").onclick=()=>{if(++sL>2){const o=sOrder();sL=0;sW=o[(o.indexOf(sW)+1)%o.length]}sDraw()};
-$("sPrev").onclick=()=>{if(--sL<0){const o=sOrder();sL=2;sW=o[(o.indexOf(sW)-1+o.length)%o.length]}sDraw()};
+$("sNext").onclick=()=>{if(++sL>lines(W[sW]).length-1){const o=sOrder();sL=0;sW=o[(o.indexOf(sW)+1)%o.length]}sDraw()};
+$("sPrev").onclick=()=>{if(--sL<0){const o=sOrder();sW=o[(o.indexOf(sW)-1+o.length)%o.length];sL=lines(W[sW]).length-1}sDraw()};
 
 const NUM={one:"1",two:"2",three:"3",four:"4",five:"5",thirtyone:"31",first:"1st",fifth:"5th"};
 const toks=s=>s.toLowerCase().replace(/[’]/g,"'").replace(/thirty[- ]one/g,"thirtyone").replace(/[^a-z0-9' ]+/g," ").split(/\s+/).filter(Boolean).map(t=>NUM[t]||t.replace(/'/g,""));
