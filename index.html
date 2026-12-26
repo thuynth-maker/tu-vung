@@ -99,7 +99,7 @@ details{margin-top:14px;text-align:left}summary{cursor:pointer;min-height:44px;d
 </div></header>
 
 <main class="wrap">
-<div class="card filt"><div class="bar" id="grp"></div><label class="small" for="day">Ngày học</label> <select id="day"></select></div>
+<div class="card filt"><div class="bar" id="grp"></div><label class="small" for="day">Ngày học</label> <select id="day"></select> <span class="hide" style="display:inline-block;margin-top:8px"><label class="small" for="voice">Giọng đọc</label> <select id="voice" style="max-width:100%"></select></span></div>
 <section id="hoc">
 <div class="tips">
 <div><h3>in + tháng</h3><p>My birthday is <b>in May</b>. (vào tháng Năm)</p></div>
@@ -168,117 +168,117 @@ const P={n:"danh từ",pn:"danh từ riêng",v:"động từ",vn:"động từ /
 // Thêm đợt mới: chép thêm một khối ["2026-12-28",[ ... ]] vào cuối BATCHES.
 const BATCHES=[
 ["2026-12-21",[
-["January","/ˈdʒænjuəri/","pn","tháng Một","m",[["My birthday is in January.","Sinh nhật của tôi vào tháng Một."],["It is cold in January.","Trời lạnh vào tháng Một."]],"Vở ghi \"january\": tháng luôn viết hoa."],
-["February","/ˈfebruəri/","pn","tháng Hai","m",[["February is the shortest month.","Tháng Hai là tháng ngắn nhất."],["Tet is often in February.","Tết thường vào tháng Hai."]]],
-["March","/mɑːtʃ/","pn","tháng Ba","m",[["Her birthday is in March.","Sinh nhật của cô ấy vào tháng Ba."],["Spring is warm in March.","Mùa xuân ấm áp vào tháng Ba."]]],
+["January","/ˈdʒænjueri/","pn","tháng Một","m",[["My birthday is in January.","Sinh nhật của tôi vào tháng Một."],["It is cold in January.","Trời lạnh vào tháng Một."]],"Vở ghi \"january\": tháng luôn viết hoa."],
+["February","/ˈfebrueri/","pn","tháng Hai","m",[["February is the shortest month.","Tháng Hai là tháng ngắn nhất."],["Tet is often in February.","Tết thường vào tháng Hai."]]],
+["March","/mɑːrtʃ/","pn","tháng Ba","m",[["Her birthday is in March.","Sinh nhật của cô ấy vào tháng Ba."],["Spring is warm in March.","Mùa xuân ấm áp vào tháng Ba."]]],
 ["April","/ˈeɪprəl/","pn","tháng Tư","m",[["It often rains in April.","Trời thường mưa vào tháng Tư."],["We have a holiday in April.","Chúng tôi có một kỳ nghỉ vào tháng Tư."]]],
 ["May","/meɪ/","pn","tháng Năm","m",[["The weather is hot in May.","Thời tiết nóng vào tháng Năm."],["May is a busy month for me.","Tháng Năm là một tháng bận rộn với tôi."]]],
 ["June","/dʒuːn/","pn","tháng Sáu","m",[["School ends in June.","Năm học kết thúc vào tháng Sáu."],["We go to the beach in June.","Chúng tôi đi biển vào tháng Sáu."]],"Vở ghi \"june\": viết hoa chữ J."],
 ["July","/dʒuˈlaɪ/","pn","tháng Bảy","m",[["It is very hot in July.","Trời rất nóng vào tháng Bảy."],["My son was born in July.","Con trai tôi sinh vào tháng Bảy."]],"Vở ghi \"july\": viết hoa chữ J."],
 ["August","/ˈɔːɡəst/","pn","tháng Tám","m",[["August has thirty-one days.","Tháng Tám có ba mươi mốt ngày."],["We visit our parents in August.","Chúng tôi về thăm bố mẹ vào tháng Tám."]]],
-["September","/sepˈtembə(r)/","pn","tháng Chín","m",[["School starts in September.","Năm học bắt đầu vào tháng Chín."],["Is your birthday in September?","Sinh nhật của bạn vào tháng Chín phải không?"]]],
-["October","/ɒkˈtəʊbə(r)/","pn","tháng Mười","m",[["The weather is cool in October.","Thời tiết mát mẻ vào tháng Mười."],["We have a meeting in October.","Chúng tôi có một cuộc họp vào tháng Mười."]]],
-["November","/nəʊˈvembə(r)/","pn","tháng Mười Một","m",[["Teachers' Day is in November.","Ngày Nhà giáo vào tháng Mười Một."],["It is a bit cold in November.","Trời hơi lạnh vào tháng Mười Một."]]],
-["December","/dɪˈsembə(r)/","pn","tháng Mười Hai","m",[["December is the last month of the year.","Tháng Mười Hai là tháng cuối cùng của năm."],["We have a party in December.","Chúng tôi có một bữa tiệc vào tháng Mười Hai."]]],
+["September","/sepˈtembər/","pn","tháng Chín","m",[["School starts in September.","Năm học bắt đầu vào tháng Chín."],["Is your birthday in September?","Sinh nhật của bạn vào tháng Chín phải không?"]]],
+["October","/ɑːkˈtoʊbər/","pn","tháng Mười","m",[["The weather is cool in October.","Thời tiết mát mẻ vào tháng Mười."],["We have a meeting in October.","Chúng tôi có một cuộc họp vào tháng Mười."]]],
+["November","/noʊˈvembər/","pn","tháng Mười Một","m",[["Teachers' Day is in November.","Ngày Nhà giáo vào tháng Mười Một."],["It is a bit cold in November.","Trời hơi lạnh vào tháng Mười Một."]]],
+["December","/dɪˈsembər/","pn","tháng Mười Hai","m",[["December is the last month of the year.","Tháng Mười Hai là tháng cuối cùng của năm."],["We have a party in December.","Chúng tôi có một bữa tiệc vào tháng Mười Hai."]]],
 ["jam","/dʒæm/","n","mứt","f",[["I like bread with jam.","Tôi thích bánh mì phết mứt."],["This strawberry jam is very sweet.","Mứt dâu này rất ngọt."]]],
 ["juice","/dʒuːs/","n","nước ép (hoa quả)","f",[["Would you like some orange juice?","Bạn có muốn uống chút nước cam không?"],["I drink apple juice every morning.","Tôi uống nước ép táo mỗi sáng."]],"Vở ghi \"đồ uống\": nghĩa sát hơn là nước ép hoa quả."],
 ["chips","/tʃɪps/","n","khoai tây chiên","f",[["The children love chips.","Bọn trẻ rất thích khoai tây chiên."],["Can I have some chips, please?","Cho tôi một ít khoai tây chiên nhé?"]],"Thường dùng số nhiều (chips)."],
 ["grapes","/ɡreɪps/","n","quả nho","f",[["These grapes are very sweet.","Những quả nho này rất ngọt."],["I buy some grapes at the market.","Tôi mua một ít nho ở chợ."]],"Vở ghi \"graps\" → đúng là grapes. Một quả: a grape."],
 ["lemonade","/ˌleməˈneɪd/","n","nước chanh","f",[["A glass of lemonade, please.","Cho tôi một cốc nước chanh."],["Lemonade is good on a hot day.","Nước chanh rất hợp vào ngày nóng."]]],
-["water","/ˈwɔːtə(r)/","n","nước","f",[["Please give me a glass of water.","Làm ơn cho tôi một cốc nước."],["I drink a lot of water every day.","Tôi uống nhiều nước mỗi ngày."]],"Vở ghi \"wolter\" → đúng là water."],
-["ride a horse","/raɪd ə hɔːs/","ph","cưỡi ngựa","a",[["Can you ride a horse?","Bạn có biết cưỡi ngựa không?"],["I can't ride a horse.","Tôi không biết cưỡi ngựa."]]],
+["water","/ˈwɔːtər/","n","nước","f",[["Please give me a glass of water.","Làm ơn cho tôi một cốc nước."],["I drink a lot of water every day.","Tôi uống nhiều nước mỗi ngày."]],"Vở ghi \"wolter\" → đúng là water."],
+["ride a horse","/raɪd ə hɔːrs/","ph","cưỡi ngựa","a",[["Can you ride a horse?","Bạn có biết cưỡi ngựa không?"],["I can't ride a horse.","Tôi không biết cưỡi ngựa."]]],
 ["ride a bike","/raɪd ə baɪk/","ph","đi xe đạp","a",[["I ride a bike to work.","Tôi đi xe đạp đi làm."],["My daughter can ride a bike.","Con gái tôi biết đi xe đạp."]],"Vở ghi \"bilke\" → đúng là bike."],
-["play the guitar","/pleɪ ðə ɡɪˈtɑː(r)/","ph","chơi đàn ghi-ta","a",[["He can play the guitar well.","Anh ấy chơi ghi-ta giỏi."],["I want to learn to play the guitar.","Tôi muốn học chơi ghi-ta."]],"Vở ghi \"the guitar\": nói đủ là play the guitar."],
+["play the guitar","/pleɪ ðə ɡɪˈtɑːr/","ph","chơi đàn ghi-ta","a",[["He can play the guitar well.","Anh ấy chơi ghi-ta giỏi."],["I want to learn to play the guitar.","Tôi muốn học chơi ghi-ta."]],"Vở ghi \"the guitar\": nói đủ là play the guitar."],
 ["skip","/skɪp/","v","nhảy dây","a",[["Can you skip?","Bạn có biết nhảy dây không?"],["The girls skip in the schoolyard.","Các bạn gái nhảy dây ở sân trường."]]],
 ["badminton","/ˈbædmɪntən/","n","cầu lông","a",[["We play badminton after work.","Chúng tôi chơi cầu lông sau giờ làm."],["Do you like badminton?","Bạn có thích cầu lông không?"]],"Chơi cầu lông: play badminton (không có \"the\")."],
 ["I can do it well","/aɪ kən duː ɪt wel/","s","Tôi có thể làm việc đó tốt.","a",[["Don't worry. I can do it well.","Đừng lo. Tôi có thể làm tốt việc đó."],["I can swim. I can do it well.","Tôi biết bơi. Tôi bơi giỏi."]]],
-["roller skate","/ˈrəʊlə skeɪt/","v","trượt pa-tin","a",[["Can you roller skate?","Bạn có biết trượt pa-tin không?"],["My children roller skate in the park.","Các con tôi trượt pa-tin trong công viên."]],"Vở ghi \"trượt bánh\": nghĩa chuẩn là trượt pa-tin."],
-["cross","/krɒs/","vn","gạch chéo, đánh dấu X","c",[["Cross the wrong answers.","Gạch chéo các câu trả lời sai."],["Put a cross in the box.","Đánh dấu X vào ô."]]],
-["circle","/ˈsɜːkl/","vn","khoanh tròn; hình tròn","c",[["Circle the correct word.","Khoanh tròn từ đúng."],["Draw a circle.","Vẽ một hình tròn."]],"Vở chưa ghi nghĩa, đã bổ sung."],
-["chant","/tʃɑːnt/","vn","đọc / hát theo nhịp","c",[["Let's chant together.","Chúng ta cùng đọc theo nhịp nhé."],["The children like this chant.","Bọn trẻ thích bài đọc theo nhịp này."]]],
+["roller skate","/ˈroʊlər skeɪt/","v","trượt pa-tin","a",[["Can you roller skate?","Bạn có biết trượt pa-tin không?"],["My children roller skate in the park.","Các con tôi trượt pa-tin trong công viên."]],"Vở ghi \"trượt bánh\": nghĩa chuẩn là trượt pa-tin."],
+["cross","/krɔːs/","vn","gạch chéo, đánh dấu X","c",[["Cross the wrong answers.","Gạch chéo các câu trả lời sai."],["Put a cross in the box.","Đánh dấu X vào ô."]]],
+["circle","/ˈsɜːrkl/","vn","khoanh tròn; hình tròn","c",[["Circle the correct word.","Khoanh tròn từ đúng."],["Draw a circle.","Vẽ một hình tròn."]],"Vở chưa ghi nghĩa, đã bổ sung."],
+["chant","/tʃænt/","vn","đọc / hát theo nhịp","c",[["Let's chant together.","Chúng ta cùng đọc theo nhịp nhé."],["The children like this chant.","Bọn trẻ thích bài đọc theo nhịp này."]]],
 ["activity","/ækˈtɪvəti/","n","hoạt động","c",[["Swimming is my favourite activity.","Bơi là hoạt động yêu thích của tôi."],["We have many activities at school.","Chúng tôi có nhiều hoạt động ở trường."]],"Số nhiều: activities."],
 ["America","/əˈmerɪkə/","pn","nước Mỹ","n",[["He lives in America.","Anh ấy sống ở Mỹ."],["America is a big country.","Mỹ là một đất nước rộng lớn."]]],
-["Australia","/ɒˈstreɪliə/","pn","nước Úc","n",[["Kangaroos live in Australia.","Chuột túi sống ở Úc."],["My friend is from Australia.","Bạn tôi đến từ Úc."]]],
+["Australia","/ɔːˈstreɪliə/","pn","nước Úc","n",[["Kangaroos live in Australia.","Chuột túi sống ở Úc."],["My friend is from Australia.","Bạn tôi đến từ Úc."]]],
 ["Malaysia","/məˈleɪziə/","pn","Ma-lai-xi-a","n",[["I'm from Malaysia.","Tôi đến từ Ma-lai-xi-a."],["Malaysia is in Southeast Asia.","Ma-lai-xi-a ở Đông Nam Á."]],"Vở chưa ghi nghĩa, đã bổ sung."],
 ["Monday","/ˈmʌndeɪ/","pn","thứ Hai","d",[["I go to work on Monday.","Tôi đi làm vào thứ Hai."],["We have English on Monday.","Chúng tôi học tiếng Anh vào thứ Hai."]],"Bổ sung cho đủ tuần."],
-["Tuesday","/ˈtjuːzdeɪ/","pn","thứ Ba","d",[["We have English on Tuesday.","Chúng tôi học tiếng Anh vào thứ Ba."],["See you on Tuesday.","Hẹn gặp lại vào thứ Ba."]]],
+["Tuesday","/ˈtuːzdeɪ/","pn","thứ Ba","d",[["We have English on Tuesday.","Chúng tôi học tiếng Anh vào thứ Ba."],["See you on Tuesday.","Hẹn gặp lại vào thứ Ba."]]],
 ["Wednesday","/ˈwenzdeɪ/","pn","thứ Tư","d",[["I play badminton on Wednesday.","Tôi chơi cầu lông vào thứ Tư."],["Today is Wednesday.","Hôm nay là thứ Tư."]],"Chữ d đầu không đọc: /ˈwenz-/."],
-["Thursday","/ˈθɜːzdeɪ/","pn","thứ Năm","d",[["I visit my parents on Thursday.","Tôi về thăm bố mẹ vào thứ Năm."],["Is the meeting on Thursday?","Cuộc họp vào thứ Năm phải không?"]],"Âm /θ/: đặt đầu lưỡi giữa hai hàm răng."],
+["Thursday","/ˈθɜːrzdeɪ/","pn","thứ Năm","d",[["I visit my parents on Thursday.","Tôi về thăm bố mẹ vào thứ Năm."],["Is the meeting on Thursday?","Cuộc họp vào thứ Năm phải không?"]],"Âm /θ/: đặt đầu lưỡi giữa hai hàm răng."],
 ["Friday","/ˈfraɪdeɪ/","pn","thứ Sáu","d",[["I go swimming on Friday.","Tôi đi bơi vào thứ Sáu."],["Friday is my favourite day.","Thứ Sáu là ngày tôi thích nhất."]]],
 ["Saturday","/ˈsætədeɪ/","pn","thứ Bảy","d",[["I ride a bike on Saturday.","Tôi đạp xe vào thứ Bảy."],["We have a party on Saturday.","Chúng tôi có một bữa tiệc vào thứ Bảy."]]],
 ["Sunday","/ˈsʌndeɪ/","pn","Chủ nhật","d",[["I stay at home on Sunday.","Tôi ở nhà vào Chủ nhật."],["What do you do on Sunday?","Bạn làm gì vào Chủ nhật?"]],"Bổ sung cho đủ tuần."],
-["birthday","/ˈbɜːθdeɪ/","n","sinh nhật","b",[["When is your birthday?","Sinh nhật của bạn vào khi nào?"],["Happy birthday!","Chúc mừng sinh nhật!"]]],
-["party","/ˈpɑːti/","n","bữa tiệc","b",[["Let's have a birthday party.","Chúng ta tổ chức tiệc sinh nhật nhé."],["Come to my party on Sunday.","Hãy đến dự tiệc của tôi vào Chủ nhật nhé."]]]
+["birthday","/ˈbɜːrθdeɪ/","n","sinh nhật","b",[["When is your birthday?","Sinh nhật của bạn vào khi nào?"],["Happy birthday!","Chúc mừng sinh nhật!"]]],
+["party","/ˈpɑːrti/","n","bữa tiệc","b",[["Let's have a birthday party.","Chúng ta tổ chức tiệc sinh nhật nhé."],["Come to my party on Sunday.","Hãy đến dự tiệc của tôi vào Chủ nhật nhé."]]]
 ]],
 ["2026-12-22",[
 ["facilities","/fəˈsɪlətiz/","n","cơ sở vật chất","t",[["Our school has good facilities.","Trường chúng tôi có cơ sở vật chất tốt."],["The facilities at this school are new.","Cơ sở vật chất của trường này còn mới."]],"Vở ghi giống \"jacilities\" → đúng là facilities. Số ít: facility."],
-["mountains","/ˈmaʊntənz/","n","những ngọn núi","p",[["There are many mountains in Dien Bien.","Ở Điện Biên có nhiều núi."],["My village is near the mountains.","Làng tôi ở gần núi."]],"Số ít: mountain (một ngọn núi)."],
+["mountains","/ˈmaʊntnz/","n","những ngọn núi","p",[["There are many mountains in Dien Bien.","Ở Điện Biên có nhiều núi."],["My village is near the mountains.","Làng tôi ở gần núi."]],"Số ít: mountain (một ngọn núi)."],
 ["village","/ˈvɪlɪdʒ/","n","ngôi làng","p",[["I live in a small village.","Tôi sống ở một ngôi làng nhỏ."],["My village is very beautiful.","Làng tôi rất đẹp."]]],
 ["town","/taʊn/","n","thị trấn","p",[["Our school is in the town.","Trường chúng tôi ở trong thị trấn."],["This town has a big market.","Thị trấn này có một cái chợ lớn."]]],
 ["city","/ˈsɪti/","n","thành phố","p",[["Hanoi is a big city.","Hà Nội là một thành phố lớn."],["Do you live in the city?","Bạn có sống ở thành phố không?"]],"Số nhiều: cities."],
 ["building","/ˈbɪldɪŋ/","n","tòa nhà","p",[["Our school has three buildings.","Trường chúng tôi có ba tòa nhà."],["That building is very tall.","Tòa nhà kia rất cao."]],"Vở ghi \"Building\": giữa câu viết thường."],
 ["playground","/ˈpleɪɡraʊnd/","n","sân chơi","t",[["The children play in the playground.","Bọn trẻ chơi ở sân chơi."],["Our school has a big playground.","Trường chúng tôi có một sân chơi rộng."]]],
-["computer room","/kəmˈpjuːtə ruːm/","n","phòng máy tính","t",[["Is there a computer room at your school?","Trường bạn có phòng máy tính không?"],["The computer room is on the second floor.","Phòng máy tính ở tầng hai."]]],
-["garden","/ˈɡɑːdn/","n","khu vườn","t",[["How many gardens are there at your school?","Trường bạn có bao nhiêu khu vườn?"],["There are two gardens at my school.","Trường tôi có hai khu vườn."]]],
+["computer room","/kəmˈpjuːtər ruːm/","n","phòng máy tính","t",[["Is there a computer room at your school?","Trường bạn có phòng máy tính không?"],["The computer room is on the second floor.","Phòng máy tính ở tầng hai."]]],
+["garden","/ˈɡɑːrdn/","n","khu vườn","t",[["How many gardens are there at your school?","Trường bạn có bao nhiêu khu vườn?"],["There are two gardens at my school.","Trường tôi có hai khu vườn."]]],
 ["timetable","/ˈtaɪmteɪbl/","n","thời khóa biểu","t",[["Look at the timetable, please.","Hãy xem thời khóa biểu nhé."],["Our timetables are on the wall.","Thời khóa biểu của chúng tôi dán trên tường."]],"Vở ghi số nhiều \"timetables\"; số ít là timetable."],
-["volleyball","/ˈvɒlibɔːl/","n","bóng chuyền","a",[["We play volleyball after school.","Chúng tôi chơi bóng chuyền sau giờ học."],["Can you play volleyball?","Bạn có biết chơi bóng chuyền không?"]],"Chơi bóng chuyền: play volleyball (không có \"the\")."],
+["volleyball","/ˈvɑːlibɔːl/","n","bóng chuyền","a",[["We play volleyball after school.","Chúng tôi chơi bóng chuyền sau giờ học."],["Can you play volleyball?","Bạn có biết chơi bóng chuyền không?"]],"Chơi bóng chuyền: play volleyball (không có \"the\")."],
 ["subject","/ˈsʌbdʒɪkt/","n","môn học","sj",[["What subjects do you have today?","Hôm nay bạn có những môn học nào?"],["Maths is my favourite subject.","Toán là môn học tôi thích nhất."]]],
 ["Vietnamese","/ˌvjetnəˈmiːz/","pn","môn Tiếng Việt; tiếng Việt, người Việt","sj",[["I have Vietnamese on Monday.","Tôi học Tiếng Việt vào thứ Hai."],["We read stories in Vietnamese lessons.","Chúng tôi đọc truyện trong giờ Tiếng Việt."]],"Luôn viết hoa chữ V."],
 ["science","/ˈsaɪəns/","n","môn Khoa học","sj",[["I like science.","Tôi thích môn Khoa học."],["We have science on Thursday.","Chúng tôi học Khoa học vào thứ Năm."]]],
 ["maths","/mæθs/","n","môn Toán","sj",[["I have maths every day.","Ngày nào tôi cũng học Toán."],["Maths is easy for me.","Môn Toán dễ với tôi."]],"Tiếng Anh Mỹ viết là math."],
-["history and geography","/ˈhɪstri ənd dʒiˈɒɡrəfi/","n","môn Lịch sử và Địa lí","sj",[["We have history and geography on Friday.","Chúng tôi học Lịch sử và Địa lí vào thứ Sáu."],["I like history and geography.","Tôi thích môn Lịch sử và Địa lí."]]],
-["art","/ɑːt/","n","môn Mĩ thuật","sj",[["I have art on Wednesday.","Tôi học Mĩ thuật vào thứ Tư."],["We draw pictures in art.","Chúng tôi vẽ tranh trong giờ Mĩ thuật."]],"Vở ghi \"Art\": giữa câu viết thường."],
+["history and geography","/ˈhɪstəri ənd dʒiˈɑːɡrəfi/","n","môn Lịch sử và Địa lí","sj",[["We have history and geography on Friday.","Chúng tôi học Lịch sử và Địa lí vào thứ Sáu."],["I like history and geography.","Tôi thích môn Lịch sử và Địa lí."]]],
+["art","/ɑːrt/","n","môn Mĩ thuật","sj",[["I have art on Wednesday.","Tôi học Mĩ thuật vào thứ Tư."],["We draw pictures in art.","Chúng tôi vẽ tranh trong giờ Mĩ thuật."]],"Vở ghi \"Art\": giữa câu viết thường."],
 ["music","/ˈmjuːzɪk/","n","môn Âm nhạc","sj",[["I have music on Tuesday.","Tôi học Âm nhạc vào thứ Ba."],["We sing songs in music.","Chúng tôi hát trong giờ Âm nhạc."]]],
-["How many gardens are there at your school?","/haʊ ˈmeni ˈɡɑːdnz ɑː ðeər ət jɔː skuːl/","s","Trường bạn có bao nhiêu khu vườn?","s",[["How many computer rooms are there at your school?","Trường bạn có bao nhiêu phòng máy tính?"],["There are two gardens.","Có hai khu vườn."]],"Mẫu: How many + danh từ số nhiều + are there …? Trả lời: There is one … / There are two …"],
-["When do you have art?","/wen duː juː hæv ɑːt/","s","Khi nào bạn học Mĩ thuật?","s",[["I have it on Wednesday.","Tôi học môn đó vào thứ Tư."],["When do you have music? I have it on Tuesday.","Khi nào bạn học Âm nhạc? Tôi học vào thứ Ba."]],"Trả lời: I have it on + thứ. Vở ghi \"Wednesday\" cần đủ chữ d: Wednesday."]
+["How many gardens are there at your school?","/haʊ ˈmeni ˈɡɑːrdnz ɑːr ðer æt jʊr skuːl/","s","Trường bạn có bao nhiêu khu vườn?","s",[["How many computer rooms are there at your school?","Trường bạn có bao nhiêu phòng máy tính?"],["There are two gardens.","Có hai khu vườn."]],"Mẫu: How many + danh từ số nhiều + are there …? Trả lời: There is one … / There are two …"],
+["When do you have art?","/wen duː juː hæv ɑːrt/","s","Khi nào bạn học Mĩ thuật?","s",[["I have it on Wednesday.","Tôi học môn đó vào thứ Tư."],["When do you have music? I have it on Tuesday.","Khi nào bạn học Âm nhạc? Tôi học vào thứ Ba."]],"Trả lời: I have it on + thứ. Vở ghi \"Wednesday\" cần đủ chữ d: Wednesday."]
 ]],
 ["2026-12-26",[
-["director","/dəˈrektə(r)/","n","giám đốc","r1",[["He is the director of a school.","Ông ấy là giám đốc một trường học."],["The director welcomes the students.","Giám đốc chào đón các học viên."]]],
+["director","/dəˈrektər/","n","giám đốc","r1",[["He is the director of a school.","Ông ấy là giám đốc một trường học."],["The director welcomes the students.","Giám đốc chào đón các học viên."]]],
 ["welcome to","/ˈwelkəm tə/","px","chào mừng đến với","r1",[["Welcome to the English course.","Chào mừng đến với khóa học tiếng Anh."],["Welcome to my school.","Chào mừng đến với trường của tôi."]]],
 ["free","/friː/","adj","miễn phí; rảnh rỗi","r1",[["This course is free.","Khóa học này miễn phí."],["Are you free on Sunday?","Bạn có rảnh vào Chủ nhật không?"]]],
-["course","/kɔːs/","n","khóa học","r1",[["I am taking an English course.","Tôi đang học một khóa tiếng Anh."],["The course has seven rules.","Khóa học có bảy quy tắc."]]],
+["course","/kɔːrs/","n","khóa học","r1",[["I am taking an English course.","Tôi đang học một khóa tiếng Anh."],["The course has seven rules.","Khóa học có bảy quy tắc."]]],
 ["rule","/ruːl/","n","quy tắc","r1",[["Rule 1 is very simple.","Quy tắc 1 rất đơn giản."],["Always follow the rules.","Hãy luôn làm theo các quy tắc."]]],
 ["phrase","/freɪz/","n","cụm từ","r1",[["Learn English phrases, not individual words.","Hãy học cụm từ tiếng Anh, đừng học từ đơn lẻ."],["A phrase is a group of words.","Cụm từ là một nhóm từ."]]],
-["individual word","/ˌɪndɪˈvɪdʒuəl wɜːd/","n","từ đơn lẻ","r1",[["Don't learn individual words.","Đừng học từ đơn lẻ."],["An individual word is hard to remember.","Một từ đơn lẻ thì khó nhớ."]]],
+["individual word","/ˌɪndɪˈvɪdʒuəl wɜːrd/","n","từ đơn lẻ","r1",[["Don't learn individual words.","Đừng học từ đơn lẻ."],["An individual word is hard to remember.","Một từ đơn lẻ thì khó nhớ."]]],
 ["simple","/ˈsɪmpl/","adj","đơn giản","r1",[["This rule is very simple.","Quy tắc này rất đơn giản."],["Simple English is easy to understand.","Tiếng Anh đơn giản thì dễ hiểu."]]],
-["powerful","/ˈpaʊəfl/","adj","mạnh mẽ, rất hiệu quả","r1",[["So simple, so powerful.","Thật đơn giản, mà thật hiệu quả."],["This is a powerful way to learn.","Đây là một cách học rất hiệu quả."]]],
+["powerful","/ˈpaʊərfl/","adj","mạnh mẽ, rất hiệu quả","r1",[["So simple, so powerful.","Thật đơn giản, mà thật hiệu quả."],["This is a powerful way to learn.","Đây là một cách học rất hiệu quả."]]],
 ["sentence","/ˈsentəns/","n","câu","r1",[["Write the whole sentence.","Hãy viết cả câu."],["This sentence has five words.","Câu này có năm từ."]]],
-["for example","/fər ɪɡˈzɑːmpl/","px","ví dụ","r1",[["For example, John hates ice cream.","Ví dụ, John ghét kem."],["I like fruit, for example, grapes.","Tôi thích hoa quả, ví dụ như nho."]]],
+["for example","/fər ɪɡˈzæmpl/","px","ví dụ","r1",[["For example, John hates ice cream.","Ví dụ, John ghét kem."],["I like fruit, for example, grapes.","Tôi thích hoa quả, ví dụ như nho."]]],
 ["hate","/heɪt/","v","ghét","r1",[["John hates ice cream.","John ghét kem."],["I hate cold weather.","Tôi ghét thời tiết lạnh."]],"He / She / John + hates (nhớ thêm s)."],
 ["write down","/raɪt daʊn/","ph","ghi lại, viết ra","r1",[["Write down the new word.","Hãy ghi lại từ mới."],["I write down new phrases in my notebook.","Tôi ghi các cụm từ mới vào sổ."]]],
-["dictionary","/ˈdɪkʃənri/","n","từ điển","r1",[["Find the meaning in your dictionary.","Hãy tìm nghĩa trong từ điển."],["This is my English dictionary.","Đây là từ điển tiếng Anh của tôi."]]],
+["dictionary","/ˈdɪkʃəneri/","n","từ điển","r1",[["Find the meaning in your dictionary.","Hãy tìm nghĩa trong từ điển."],["This is my English dictionary.","Đây là từ điển tiếng Anh của tôi."]]],
 ["meaning","/ˈmiːnɪŋ/","n","nghĩa","r1",[["What is the meaning of this word?","Nghĩa của từ này là gì?"],["Phrases help you remember the meaning.","Cụm từ giúp bạn nhớ nghĩa."]]],
 ["memorize","/ˈmeməraɪz/","v","học thuộc lòng","r1",[["Don't just memorize a list.","Đừng chỉ học thuộc một danh sách."],["I memorize ten words a day.","Mỗi ngày tôi học thuộc mười từ."]],"Tiếng Anh-Anh còn viết là memorise."],
-["the old way","/ði əʊld weɪ/","px","cách cũ","r2",[["That's the old way.","Đó là cách cũ."],["The old way is slow.","Cách cũ thì chậm."]]],
+["the old way","/ði oʊld weɪ/","px","cách cũ","r2",[["That's the old way.","Đó là cách cũ."],["The old way is slow.","Cách cũ thì chậm."]]],
 ["textbook","/ˈtekstbʊk/","n","sách giáo khoa","r2",[["Open your textbook, please.","Hãy mở sách giáo khoa ra."],["This textbook has many word lists.","Cuốn sách giáo khoa này có nhiều danh sách từ."]]],
-["probably","/ˈprɒbəbli/","adv","có lẽ","r2",[["You probably remember this word.","Có lẽ bạn còn nhớ từ này."],["It will probably rain today.","Hôm nay có lẽ trời sẽ mưa."]]],
-["remember","/rɪˈmembə(r)/","v","nhớ","r2",[["I can't remember his name.","Tôi không nhớ tên anh ấy."],["Phrases are easy to remember.","Cụm từ thì dễ nhớ."]]],
-["vocabulary list","/vəˈkæbjələri lɪst/","n","danh sách từ vựng","r2",[["We had big vocabulary lists at school.","Hồi đi học chúng tôi có những danh sách từ vựng rất dài."],["Don't memorize a vocabulary list.","Đừng học thuộc danh sách từ vựng."]]],
+["probably","/ˈprɑːbəbli/","adv","có lẽ","r2",[["You probably remember this word.","Có lẽ bạn còn nhớ từ này."],["It will probably rain today.","Hôm nay có lẽ trời sẽ mưa."]]],
+["remember","/rɪˈmembər/","v","nhớ","r2",[["I can't remember his name.","Tôi không nhớ tên anh ấy."],["Phrases are easy to remember.","Cụm từ thì dễ nhớ."]]],
+["vocabulary list","/voʊˈkæbjəleri lɪst/","n","danh sách từ vựng","r2",[["We had big vocabulary lists at school.","Hồi đi học chúng tôi có những danh sách từ vựng rất dài."],["Don't memorize a vocabulary list.","Đừng học thuộc danh sách từ vựng."]]],
 ["try to","/traɪ tə/","px","cố gắng (làm gì)","r2",[["I try to speak English every day.","Tôi cố gắng nói tiếng Anh mỗi ngày."],["She tries to remember all the words.","Cô ấy cố nhớ hết các từ."]]],
-["a good way to learn","/ə ɡʊd weɪ tə lɜːn/","px","một cách học tốt","r2",[["It's not a good way to learn.","Đó không phải là cách học tốt."],["Listening is a good way to learn.","Nghe là một cách học tốt."]]],
-["real English","/rɪəl ˈɪŋɡlɪʃ/","n","tiếng Anh thực tế","r2",[["Listen to real English.","Hãy nghe tiếng Anh thực tế."],["Real English is in stories and podcasts.","Tiếng Anh thực tế có trong truyện và podcast."]]],
-["podcast","/ˈpɒdkɑːst/","n","chương trình nghe (podcast)","r2",[["I listen to an English podcast every morning.","Sáng nào tôi cũng nghe một podcast tiếng Anh."],["This podcast is for English learners.","Podcast này dành cho người học tiếng Anh."]]],
+["a good way to learn","/ə ɡʊd weɪ tə lɜːrn/","px","một cách học tốt","r2",[["It's not a good way to learn.","Đó không phải là cách học tốt."],["Listening is a good way to learn.","Nghe là một cách học tốt."]]],
+["real English","/ˈriːəl ˈɪŋɡlɪʃ/","n","tiếng Anh thực tế","r2",[["Listen to real English.","Hãy nghe tiếng Anh thực tế."],["Real English is in stories and podcasts.","Tiếng Anh thực tế có trong truyện và podcast."]]],
+["podcast","/ˈpɑːdkæst/","n","chương trình nghe (podcast)","r2",[["I listen to an English podcast every morning.","Sáng nào tôi cũng nghe một podcast tiếng Anh."],["This podcast is for English learners.","Podcast này dành cho người học tiếng Anh."]]],
 ["storybook","/ˈstɔːribʊk/","n","sách truyện","r2",[["I read an English storybook.","Tôi đọc một cuốn truyện tiếng Anh."],["Storybooks have many useful phrases.","Sách truyện có nhiều cụm từ hữu ích."]]],
 ["listen to","/ˈlɪsn tə/","ph","lắng nghe","r2",[["Listen to the teacher.","Hãy lắng nghe giáo viên."],["I listen to music every evening.","Tối nào tôi cũng nghe nhạc."]]],
-["hear","/hɪə(r)/","v","nghe thấy","r2",[["When you hear a new word, write it down.","Khi bạn nghe thấy một từ mới, hãy ghi lại."],["Can you hear me?","Bạn có nghe thấy tôi không?"]],"listen to = chủ động lắng nghe; hear = nghe thấy."],
-["whole","/həʊl/","adj","toàn bộ, cả","r2",[["Write down the whole phrase.","Hãy ghi lại cả cụm từ."],["I read the whole book.","Tôi đọc hết cả cuốn sách."]]],
+["hear","/hɪr/","v","nghe thấy","r2",[["When you hear a new word, write it down.","Khi bạn nghe thấy một từ mới, hãy ghi lại."],["Can you hear me?","Bạn có nghe thấy tôi không?"]],"listen to = chủ động lắng nghe; hear = nghe thấy."],
+["whole","/hoʊl/","adj","toàn bộ, cả","r2",[["Write down the whole phrase.","Hãy ghi lại cả cụm từ."],["I read the whole book.","Tôi đọc hết cả cuốn sách."]]],
 ["instead of","/ɪnˈsted əv/","px","thay vì","r2",[["Learn phrases instead of words.","Hãy học cụm từ thay vì từ đơn."],["I drink water instead of juice.","Tôi uống nước lọc thay vì nước ép."]]],
-["information","/ˌɪnfəˈmeɪʃn/","n","thông tin","r3",[["Phrases give you a lot of information.","Cụm từ cho bạn rất nhiều thông tin."],["I need more information.","Tôi cần thêm thông tin."]],"Không đếm được: không thêm s."],
-["easier to remember","/ˈiːziə tə rɪˈmembə/","px","dễ nhớ hơn","r3",[["Phrases are easier to remember.","Cụm từ dễ nhớ hơn."],["Stories are easier to remember than lists.","Truyện dễ nhớ hơn danh sách."]]],
+["information","/ˌɪnfərˈmeɪʃn/","n","thông tin","r3",[["Phrases give you a lot of information.","Cụm từ cho bạn rất nhiều thông tin."],["I need more information.","Tôi cần thêm thông tin."]],"Không đếm được: không thêm s."],
+["easier to remember","/ˈiːziər tə rɪˈmembər/","px","dễ nhớ hơn","r3",[["Phrases are easier to remember.","Cụm từ dễ nhớ hơn."],["Stories are easier to remember than lists.","Truyện dễ nhớ hơn danh sách."]]],
 ["especially","/ɪˈspeʃəli/","adv","đặc biệt là","r3",[["I like fruit, especially grapes.","Tôi thích hoa quả, đặc biệt là nho."],["Phrases help, especially phrases from stories.","Cụm từ rất có ích, đặc biệt là cụm từ lấy từ truyện."]]],
 ["extra","/ˈekstrə/","adj","thêm, bổ sung","r3",[["You get extra information.","Bạn có thêm thông tin."],["I have extra time today.","Hôm nay tôi có thêm thời gian."]]],
-["bonus","/ˈbəʊnəs/","n","điều lợi thêm, phần thưởng thêm","r3",[["There's a bonus.","Còn có một điều lợi nữa."],["Free coffee is a nice bonus.","Cà phê miễn phí là một phần thưởng thêm dễ chịu."]]],
-["grammar","/ˈɡræmə(r)/","n","ngữ pháp","r3",[["You learn grammar from phrases.","Bạn học được ngữ pháp từ cụm từ."],["English grammar is not hard.","Ngữ pháp tiếng Anh không khó."]]],
+["bonus","/ˈboʊnəs/","n","điều lợi thêm, phần thưởng thêm","r3",[["There's a bonus.","Còn có một điều lợi nữa."],["Free coffee is a nice bonus.","Cà phê miễn phí là một phần thưởng thêm dễ chịu."]]],
+["grammar","/ˈɡræmər/","n","ngữ pháp","r3",[["You learn grammar from phrases.","Bạn học được ngữ pháp từ cụm từ."],["English grammar is not hard.","Ngữ pháp tiếng Anh không khó."]]],
 ["correctly","/kəˈrektli/","adv","một cách đúng","r3",[["Use the word correctly.","Hãy dùng từ cho đúng."],["He answered correctly.","Anh ấy trả lời đúng."]]],
 ["automatic","/ˌɔːtəˈmætɪk/","adj","tự động","r3",[["It's automatic.","Việc đó diễn ra tự động."],["Speaking becomes automatic.","Việc nói trở nên tự nhiên, tự động."]]],
-["native speaker","/ˈneɪtɪv ˈspiːkə(r)/","n","người bản ngữ","r3",[["Native speakers learn with phrases.","Người bản ngữ học bằng cụm từ."],["I want to speak like a native speaker.","Tôi muốn nói như người bản ngữ."]]],
+["native speaker","/ˈneɪtɪv ˈspiːkər/","n","người bản ngữ","r3",[["Native speakers learn with phrases.","Người bản ngữ học bằng cụm từ."],["I want to speak like a native speaker.","Tôi muốn nói như người bản ngữ."]]],
 ["make mistakes","/meɪk mɪˈsteɪks/","ph","mắc lỗi","r3",[["Don't be afraid to make mistakes.","Đừng sợ mắc lỗi."],["I make mistakes when I speak fast.","Tôi hay mắc lỗi khi nói nhanh."]]],
 ["forget","/fəˈɡet/","v","quên","r3",[["Don't forget the S in hates.","Đừng quên chữ S trong hates."],["I never forget your birthday.","Tôi không bao giờ quên sinh nhật bạn."]]],
 ["review","/rɪˈvjuː/","v","ôn lại","r3",[["Review the phrase every day.","Hãy ôn lại cụm từ mỗi ngày."],["Let's review the new words.","Chúng ta cùng ôn lại từ mới nhé."]]],
 ["improve","/ɪmˈpruːv/","v","cải thiện, tiến bộ","r3",[["Your grammar will improve.","Ngữ pháp của bạn sẽ tiến bộ."],["I want to improve my English.","Tôi muốn cải thiện tiếng Anh của mình."]]],
 ["benefit","/ˈbenɪfɪt/","n","lợi ích","r3",[["You get a lot of great benefits.","Bạn nhận được rất nhiều lợi ích."],["What are the benefits of reading?","Đọc sách có những lợi ích gì?"]]],
-["notebook","/ˈnəʊtbʊk/","n","cuốn sổ","r3",[["Get a little phrase notebook.","Hãy có một cuốn sổ nhỏ để ghi cụm từ."],["My notebook is full of phrases.","Sổ của tôi đầy những cụm từ."]]],
-["homework","/ˈhəʊmwɜːk/","n","bài tập về nhà","r3",[["Your homework is easy.","Bài tập về nhà của bạn dễ thôi."],["I do my homework in the evening.","Tôi làm bài tập về nhà vào buổi tối."]],"Không đếm được: không thêm s."],
+["notebook","/ˈnoʊtbʊk/","n","cuốn sổ","r3",[["Get a little phrase notebook.","Hãy có một cuốn sổ nhỏ để ghi cụm từ."],["My notebook is full of phrases.","Sổ của tôi đầy những cụm từ."]]],
+["homework","/ˈhoʊmwɜːrk/","n","bài tập về nhà","r3",[["Your homework is easy.","Bài tập về nhà của bạn dễ thôi."],["I do my homework in the evening.","Tôi làm bài tập về nhà vào buổi tối."]],"Không đếm được: không thêm s."],
 ["every time","/ˈevri taɪm/","px","mỗi lần","r3",[["Every time you find a new word, write the phrase.","Mỗi lần gặp từ mới, hãy ghi cả cụm từ."],["I smile every time I see you.","Lần nào gặp bạn tôi cũng mỉm cười."]]],
 ["again and again","/əˈɡen ənd əˈɡen/","px","lặp đi lặp lại","r3",[["Review the phrase again and again.","Hãy ôn đi ôn lại cụm từ."],["Listen to it again and again.","Hãy nghe đi nghe lại."]]]
 ]]
@@ -295,15 +295,19 @@ const SPK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L
 
 /* ---------- Phát âm ---------- */
 let voice=null,ctts=null,dict=null;
-const pickVoice=()=>{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]GB/i.test(x.lang)&&/google|natural|online/i.test(x.name))||v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null};
+const MALE=/andrew|guy|christopher|eric|brian|davis|roger|steffan|david|mark|alex|aaron|evan|tom|fred|ryan|male/i,US=x=>/en[-_]US/i.test(x.lang),NAT=/natural|online|neural|enhanced|premium/i;
+const pickVoice=()=>{const v=speechSynthesis.getVoices(),en=v.filter(x=>/^en/i.test(x.lang));const saved=store.get("voice","");
+  voice=en.find(x=>x.name===saved)||en.find(x=>US(x)&&MALE.test(x.name)&&NAT.test(x.name))||en.find(x=>US(x)&&MALE.test(x.name))||en.find(x=>US(x)&&NAT.test(x.name))||en.find(US)||en[0]||null;
+  const sel=document.getElementById("voice");if(sel&&en.length){const L=[...en].sort((a,b)=>(US(b)-US(a))||a.name.localeCompare(b.name));sel.innerHTML=L.map(x=>`<option value="${esc(x.name)}">${esc(x.name.replace(/^Microsoft |^Google /,""))} (${esc(x.lang)})</option>`).join("");if(voice)sel.value=voice.name;sel.parentNode.classList.remove("hide")}};
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 let curBtn=null;
+document.getElementById("voice").onchange=e=>{const v=speechSynthesis.getVoices().find(x=>x.name===e.target.value);if(v){voice=v;store.set("voice",v.name);say("Hello! Let's learn English phrases.")}};
 function say(text,slow,btn){
   if(curBtn)curBtn.classList.remove("on");curBtn=btn||null;if(btn)btn.classList.add("on");
   const done=()=>{if(btn)btn.classList.remove("on")};
   if("speechSynthesis" in window&&(voice||!ctts)){
     speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);
-    if(voice)u.voice=voice;u.lang=voice?voice.lang:"en-GB";u.rate=slow?0.6:0.9;u.onend=u.onerror=done;
+    if(voice)u.voice=voice;u.lang=voice?voice.lang:"en-US";u.rate=slow?0.6:0.9;u.onend=u.onerror=done;
     speechSynthesis.speak(u);return;
   }
   if(ctts){ctts.speak(text,{language:"en",rate:slow?0.7:1}).then(done,done);return}
