@@ -162,8 +162,8 @@ details{margin-top:14px;text-align:left}summary{cursor:pointer;min-height:44px;d
 
 <script>
 {
-const G={m:"Tháng",f:"Đồ ăn, uống",a:"Hoạt động",c:"Lớp học",n:"Đất nước",d:"Thứ",b:"Sinh nhật",p:"Nơi chốn",t:"Trường học",sj:"Môn học",s:"Mẫu câu"};
-const P={n:"danh từ",pn:"danh từ riêng",v:"động từ",vn:"động từ / danh từ",ph:"cụm động từ",s:"câu"};
+const G={m:"Tháng",f:"Đồ ăn, uống",a:"Hoạt động",c:"Lớp học",n:"Đất nước",d:"Thứ",b:"Sinh nhật",p:"Nơi chốn",t:"Trường học",sj:"Môn học",s:"Mẫu câu",r1:"Rule 1 · Phần 1",r2:"Rule 1 · Phần 2",r3:"Rule 1 · Phần 3"};
+const P={n:"danh từ",pn:"danh từ riêng",v:"động từ",vn:"động từ / danh từ",ph:"cụm động từ",px:"cụm từ",adj:"tính từ",adv:"trạng từ",s:"câu"};
 // Mỗi đợt từ mới: ["năm-tháng-ngày đưa lên", [ [từ, IPA, loại, nghĩa, nhóm, [[ví dụ, dịch],[ví dụ, dịch]], ghi chú], ... ]]
 // Thêm đợt mới: chép thêm một khối ["2026-12-28",[ ... ]] vào cuối BATCHES.
 const BATCHES=[
@@ -231,6 +231,56 @@ const BATCHES=[
 ["music","/ˈmjuːzɪk/","n","môn Âm nhạc","sj",[["I have music on Tuesday.","Tôi học Âm nhạc vào thứ Ba."],["We sing songs in music.","Chúng tôi hát trong giờ Âm nhạc."]]],
 ["How many gardens are there at your school?","/haʊ ˈmeni ˈɡɑːdnz ɑː ðeər ət jɔː skuːl/","s","Trường bạn có bao nhiêu khu vườn?","s",[["How many computer rooms are there at your school?","Trường bạn có bao nhiêu phòng máy tính?"],["There are two gardens.","Có hai khu vườn."]],"Mẫu: How many + danh từ số nhiều + are there …? Trả lời: There is one … / There are two …"],
 ["When do you have art?","/wen duː juː hæv ɑːt/","s","Khi nào bạn học Mĩ thuật?","s",[["I have it on Wednesday.","Tôi học môn đó vào thứ Tư."],["When do you have music? I have it on Tuesday.","Khi nào bạn học Âm nhạc? Tôi học vào thứ Ba."]],"Trả lời: I have it on + thứ. Vở ghi \"Wednesday\" cần đủ chữ d: Wednesday."]
+]],
+["2026-12-26",[
+["director","/dəˈrektə(r)/","n","giám đốc","r1",[["He is the director of a school.","Ông ấy là giám đốc một trường học."],["The director welcomes the students.","Giám đốc chào đón các học viên."]]],
+["welcome to","/ˈwelkəm tə/","px","chào mừng đến với","r1",[["Welcome to the English course.","Chào mừng đến với khóa học tiếng Anh."],["Welcome to my school.","Chào mừng đến với trường của tôi."]]],
+["free","/friː/","adj","miễn phí; rảnh rỗi","r1",[["This course is free.","Khóa học này miễn phí."],["Are you free on Sunday?","Bạn có rảnh vào Chủ nhật không?"]]],
+["course","/kɔːs/","n","khóa học","r1",[["I am taking an English course.","Tôi đang học một khóa tiếng Anh."],["The course has seven rules.","Khóa học có bảy quy tắc."]]],
+["rule","/ruːl/","n","quy tắc","r1",[["Rule 1 is very simple.","Quy tắc 1 rất đơn giản."],["Always follow the rules.","Hãy luôn làm theo các quy tắc."]]],
+["phrase","/freɪz/","n","cụm từ","r1",[["Learn English phrases, not individual words.","Hãy học cụm từ tiếng Anh, đừng học từ đơn lẻ."],["A phrase is a group of words.","Cụm từ là một nhóm từ."]]],
+["individual word","/ˌɪndɪˈvɪdʒuəl wɜːd/","n","từ đơn lẻ","r1",[["Don't learn individual words.","Đừng học từ đơn lẻ."],["An individual word is hard to remember.","Một từ đơn lẻ thì khó nhớ."]]],
+["simple","/ˈsɪmpl/","adj","đơn giản","r1",[["This rule is very simple.","Quy tắc này rất đơn giản."],["Simple English is easy to understand.","Tiếng Anh đơn giản thì dễ hiểu."]]],
+["powerful","/ˈpaʊəfl/","adj","mạnh mẽ, rất hiệu quả","r1",[["So simple, so powerful.","Thật đơn giản, mà thật hiệu quả."],["This is a powerful way to learn.","Đây là một cách học rất hiệu quả."]]],
+["sentence","/ˈsentəns/","n","câu","r1",[["Write the whole sentence.","Hãy viết cả câu."],["This sentence has five words.","Câu này có năm từ."]]],
+["for example","/fər ɪɡˈzɑːmpl/","px","ví dụ","r1",[["For example, John hates ice cream.","Ví dụ, John ghét kem."],["I like fruit, for example, grapes.","Tôi thích hoa quả, ví dụ như nho."]]],
+["hate","/heɪt/","v","ghét","r1",[["John hates ice cream.","John ghét kem."],["I hate cold weather.","Tôi ghét thời tiết lạnh."]],"He / She / John + hates (nhớ thêm s)."],
+["write down","/raɪt daʊn/","ph","ghi lại, viết ra","r1",[["Write down the new word.","Hãy ghi lại từ mới."],["I write down new phrases in my notebook.","Tôi ghi các cụm từ mới vào sổ."]]],
+["dictionary","/ˈdɪkʃənri/","n","từ điển","r1",[["Find the meaning in your dictionary.","Hãy tìm nghĩa trong từ điển."],["This is my English dictionary.","Đây là từ điển tiếng Anh của tôi."]]],
+["meaning","/ˈmiːnɪŋ/","n","nghĩa","r1",[["What is the meaning of this word?","Nghĩa của từ này là gì?"],["Phrases help you remember the meaning.","Cụm từ giúp bạn nhớ nghĩa."]]],
+["memorize","/ˈmeməraɪz/","v","học thuộc lòng","r1",[["Don't just memorize a list.","Đừng chỉ học thuộc một danh sách."],["I memorize ten words a day.","Mỗi ngày tôi học thuộc mười từ."]],"Tiếng Anh-Anh còn viết là memorise."],
+["the old way","/ði əʊld weɪ/","px","cách cũ","r2",[["That's the old way.","Đó là cách cũ."],["The old way is slow.","Cách cũ thì chậm."]]],
+["textbook","/ˈtekstbʊk/","n","sách giáo khoa","r2",[["Open your textbook, please.","Hãy mở sách giáo khoa ra."],["This textbook has many word lists.","Cuốn sách giáo khoa này có nhiều danh sách từ."]]],
+["probably","/ˈprɒbəbli/","adv","có lẽ","r2",[["You probably remember this word.","Có lẽ bạn còn nhớ từ này."],["It will probably rain today.","Hôm nay có lẽ trời sẽ mưa."]]],
+["remember","/rɪˈmembə(r)/","v","nhớ","r2",[["I can't remember his name.","Tôi không nhớ tên anh ấy."],["Phrases are easy to remember.","Cụm từ thì dễ nhớ."]]],
+["vocabulary list","/vəˈkæbjələri lɪst/","n","danh sách từ vựng","r2",[["We had big vocabulary lists at school.","Hồi đi học chúng tôi có những danh sách từ vựng rất dài."],["Don't memorize a vocabulary list.","Đừng học thuộc danh sách từ vựng."]]],
+["try to","/traɪ tə/","px","cố gắng (làm gì)","r2",[["I try to speak English every day.","Tôi cố gắng nói tiếng Anh mỗi ngày."],["She tries to remember all the words.","Cô ấy cố nhớ hết các từ."]]],
+["a good way to learn","/ə ɡʊd weɪ tə lɜːn/","px","một cách học tốt","r2",[["It's not a good way to learn.","Đó không phải là cách học tốt."],["Listening is a good way to learn.","Nghe là một cách học tốt."]]],
+["real English","/rɪəl ˈɪŋɡlɪʃ/","n","tiếng Anh thực tế","r2",[["Listen to real English.","Hãy nghe tiếng Anh thực tế."],["Real English is in stories and podcasts.","Tiếng Anh thực tế có trong truyện và podcast."]]],
+["podcast","/ˈpɒdkɑːst/","n","chương trình nghe (podcast)","r2",[["I listen to an English podcast every morning.","Sáng nào tôi cũng nghe một podcast tiếng Anh."],["This podcast is for English learners.","Podcast này dành cho người học tiếng Anh."]]],
+["storybook","/ˈstɔːribʊk/","n","sách truyện","r2",[["I read an English storybook.","Tôi đọc một cuốn truyện tiếng Anh."],["Storybooks have many useful phrases.","Sách truyện có nhiều cụm từ hữu ích."]]],
+["listen to","/ˈlɪsn tə/","ph","lắng nghe","r2",[["Listen to the teacher.","Hãy lắng nghe giáo viên."],["I listen to music every evening.","Tối nào tôi cũng nghe nhạc."]]],
+["hear","/hɪə(r)/","v","nghe thấy","r2",[["When you hear a new word, write it down.","Khi bạn nghe thấy một từ mới, hãy ghi lại."],["Can you hear me?","Bạn có nghe thấy tôi không?"]],"listen to = chủ động lắng nghe; hear = nghe thấy."],
+["whole","/həʊl/","adj","toàn bộ, cả","r2",[["Write down the whole phrase.","Hãy ghi lại cả cụm từ."],["I read the whole book.","Tôi đọc hết cả cuốn sách."]]],
+["instead of","/ɪnˈsted əv/","px","thay vì","r2",[["Learn phrases instead of words.","Hãy học cụm từ thay vì từ đơn."],["I drink water instead of juice.","Tôi uống nước lọc thay vì nước ép."]]],
+["information","/ˌɪnfəˈmeɪʃn/","n","thông tin","r3",[["Phrases give you a lot of information.","Cụm từ cho bạn rất nhiều thông tin."],["I need more information.","Tôi cần thêm thông tin."]],"Không đếm được: không thêm s."],
+["easier to remember","/ˈiːziə tə rɪˈmembə/","px","dễ nhớ hơn","r3",[["Phrases are easier to remember.","Cụm từ dễ nhớ hơn."],["Stories are easier to remember than lists.","Truyện dễ nhớ hơn danh sách."]]],
+["especially","/ɪˈspeʃəli/","adv","đặc biệt là","r3",[["I like fruit, especially grapes.","Tôi thích hoa quả, đặc biệt là nho."],["Phrases help, especially phrases from stories.","Cụm từ rất có ích, đặc biệt là cụm từ lấy từ truyện."]]],
+["extra","/ˈekstrə/","adj","thêm, bổ sung","r3",[["You get extra information.","Bạn có thêm thông tin."],["I have extra time today.","Hôm nay tôi có thêm thời gian."]]],
+["bonus","/ˈbəʊnəs/","n","điều lợi thêm, phần thưởng thêm","r3",[["There's a bonus.","Còn có một điều lợi nữa."],["Free coffee is a nice bonus.","Cà phê miễn phí là một phần thưởng thêm dễ chịu."]]],
+["grammar","/ˈɡræmə(r)/","n","ngữ pháp","r3",[["You learn grammar from phrases.","Bạn học được ngữ pháp từ cụm từ."],["English grammar is not hard.","Ngữ pháp tiếng Anh không khó."]]],
+["correctly","/kəˈrektli/","adv","một cách đúng","r3",[["Use the word correctly.","Hãy dùng từ cho đúng."],["He answered correctly.","Anh ấy trả lời đúng."]]],
+["automatic","/ˌɔːtəˈmætɪk/","adj","tự động","r3",[["It's automatic.","Việc đó diễn ra tự động."],["Speaking becomes automatic.","Việc nói trở nên tự nhiên, tự động."]]],
+["native speaker","/ˈneɪtɪv ˈspiːkə(r)/","n","người bản ngữ","r3",[["Native speakers learn with phrases.","Người bản ngữ học bằng cụm từ."],["I want to speak like a native speaker.","Tôi muốn nói như người bản ngữ."]]],
+["make mistakes","/meɪk mɪˈsteɪks/","ph","mắc lỗi","r3",[["Don't be afraid to make mistakes.","Đừng sợ mắc lỗi."],["I make mistakes when I speak fast.","Tôi hay mắc lỗi khi nói nhanh."]]],
+["forget","/fəˈɡet/","v","quên","r3",[["Don't forget the S in hates.","Đừng quên chữ S trong hates."],["I never forget your birthday.","Tôi không bao giờ quên sinh nhật bạn."]]],
+["review","/rɪˈvjuː/","v","ôn lại","r3",[["Review the phrase every day.","Hãy ôn lại cụm từ mỗi ngày."],["Let's review the new words.","Chúng ta cùng ôn lại từ mới nhé."]]],
+["improve","/ɪmˈpruːv/","v","cải thiện, tiến bộ","r3",[["Your grammar will improve.","Ngữ pháp của bạn sẽ tiến bộ."],["I want to improve my English.","Tôi muốn cải thiện tiếng Anh của mình."]]],
+["benefit","/ˈbenɪfɪt/","n","lợi ích","r3",[["You get a lot of great benefits.","Bạn nhận được rất nhiều lợi ích."],["What are the benefits of reading?","Đọc sách có những lợi ích gì?"]]],
+["notebook","/ˈnəʊtbʊk/","n","cuốn sổ","r3",[["Get a little phrase notebook.","Hãy có một cuốn sổ nhỏ để ghi cụm từ."],["My notebook is full of phrases.","Sổ của tôi đầy những cụm từ."]]],
+["homework","/ˈhəʊmwɜːk/","n","bài tập về nhà","r3",[["Your homework is easy.","Bài tập về nhà của bạn dễ thôi."],["I do my homework in the evening.","Tôi làm bài tập về nhà vào buổi tối."]],"Không đếm được: không thêm s."],
+["every time","/ˈevri taɪm/","px","mỗi lần","r3",[["Every time you find a new word, write the phrase.","Mỗi lần gặp từ mới, hãy ghi cả cụm từ."],["I smile every time I see you.","Lần nào gặp bạn tôi cũng mỉm cười."]]],
+["again and again","/əˈɡen ənd əˈɡen/","px","lặp đi lặp lại","r3",[["Review the phrase again and again.","Hãy ôn đi ôn lại cụm từ."],["Listen to it again and again.","Hãy nghe đi nghe lại."]]]
 ]]
 ];
 const W=BATCHES.flatMap(([d,rows])=>rows.map(r=>({d,en:r[0],ipa:r[1],pos:r[2],vi:r[3],g:r[4],ex:r[5],note:r[6]||""}))).map((w,i)=>(w.i=i,w));
